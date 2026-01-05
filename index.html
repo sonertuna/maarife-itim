@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maarif Eğitim | Medeniyet, Ahlak ve Teknoloji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a3a5f; --accent: #d4af37; --bg: #fdfdfd; --text: #333; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: var(--bg); color: var(--text); scroll-behavior: smooth; }
+
+        /* Navigasyon */
+        nav { background: white; padding: 10px 10%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .nav-logo-container { display: flex; align-items: center; gap: 12px; }
+        .nav-logo-img { height: 45px; }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: bold; color: var(--primary); }
+        .nav-links a { margin-left: 20px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+
+        /* Hero */
+        .hero { background: linear-gradient(rgba(26, 58, 95, 0.85), rgba(26, 58, 95, 0.95)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1350&q=80'); color: white; padding: 80px 10%; text-align: center; }
+        .main-logo-img { width: 130px; margin-bottom: 20px; }
+        .quote-container { margin-top: 30px; padding: 20px; border-top: 1px solid rgba(212, 175, 55, 0.5); display: inline-block; }
+        #ozlu-soz { font-style: italic; font-size: 1.2rem; color: var(--accent); }
+
+        /* Dergi Bölümü */
+        .dergi-section { padding: 80px 10%; display: flex; align-items: center; gap: 50px; background: #fff; flex-wrap: wrap; justify-content: center; }
+        .dergi-kapak { width: 250px; border-radius: 8px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+
+        /* HAFTALIK NOTLAR KUTUCUKLARI */
+        .content-section { padding: 80px 10%; text-align: center; }
+        .grid-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+            margin-top: 40px; 
+        }
+        
+        .card { 
+            padding: 30px; 
+            border: 1px solid #eee; 
+            border-radius: 12px; 
+            background: #fff; 
+            text-align: left; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-top: 4px solid var(--primary); /* Kutucuk üst çizgisi */
+        }
+        .card:hover { 
+            transform: translateY(-8px); 
+            border-top-color: var(--accent); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+        }
+        .card h3 { color: var(--primary); margin: 15px 0 10px; font-size: 1.25rem; }
+        .card p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+        .date { color: var(--accent); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
+        .modal-content { background: white; margin: 5% auto; padding: 40px; width: 60%; border-radius: 15px; max-height: 80vh; overflow-y: auto; position: relative; }
+        .close { position: absolute; right: 25px; top: 15px; font-size: 35px; cursor: pointer; color: var(--primary); }
+
+        .btn { background: var(--accent); color: var(--primary); padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block; cursor: pointer; border: none; }
+
+        footer { background: var(--primary); color: white; padding: 60px 10% 40px; text-align: center; }
+        .social-links a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo-container">
+        <img src="logo.png" alt="Logo" class="nav-logo-img">
+        <div class="logo-text">MAARİF EĞİTİM</div>
+    </div>
+    <div class="nav-links">
+        <a href="#dergi">Dergi</a>
+        <a href="#yazilar">Notlar</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="https://forms.gle/vP3FfC2FpWvFq4C78" target="_blank" style="color: var(--accent);">Kayıt Ol</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <img src="logo.png" alt="Logo" class="main-logo-img">
+    <h1>Gelecek, Köklü Bir Maarif ile Kurulur</h1>
+    <div class="quote-container">
+        <p id="ozlu-soz">"Bir Maarifin temelleri hayal edebilmekte başlar."</p>
+    </div>
+</header>
+
+<section id="dergi" class="dergi-section">
+    <img src="logo1.png" alt="Dergi Kapak" class="dergi-kapak">
+    <div style="max-width: 500px; text-align: left;">
+        <h2 style="color: var(--primary); font-family: 'Playfair Display';">Maarif Dergi</h2>
+        <p>4 ayda bir yayınlanan, bilim ve hikmeti buluşturan dergimizin dijital sayılarına buradan ulaşabilirsiniz.</p>
+        <a href="edergi.html" target="_blank" class="btn">Dergiyi İncele (E-Dergi)</a>
+    </div>
+</section>
+
+<section id="yazilar" class="content-section" style="background: #f4f7f6;">
+    <h2>Haftalık Maarif Notları</h2>
+    <div id="blog-container" class="grid-container">
+        <article class="card">
+            <span class="date">5 OCAK 2026</span>
+            <h3>Cezeri'nin İzinde Yapay Zeka</h3>
+            <p>Bugün kullandığımız algoritmaların kökleri 800 yıl önce atılmıştı...</p>
+            <button onclick="openStaticModal('Cezeri\'nin İzinde', '5 Ocak', 'Buraya yazının tam metni gelecek.')" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; padding:0;">Devamını Oku →</button>
+        </article>
+
+        <article class="card">
+            <span class="date">2 OCAK 2026</span>
+            <h3>Çift Kanatlı Eğitim</h3>
+            <p>Sadece teknik bilgi yetmez; ahlak ile birleşmeyen bilgi eksiktir...</p>
+            <button style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; padding:0;">Devamını Oku →</button>
+        </article>
+    </div>
+</section>
+
+<footer id="iletisim">
+    <div style="margin-bottom: 20px;">
+        <h3>İletişim: <a href="tel:05358717776" style="color:var(--accent); text-decoration:none;">0535 871 77 76</a></h3>
+        <div class="social-links">
+            <a href="#">Instagram</a> | <a href="#">YouTube</a>
+        </div>
+    </div>
+    <p>&copy; 2026 Maarif Eğitim. Tüm Hakları Saklıdır.</p>
+</footer>
+
+<div id="yaziModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modal-baslik"></h2>
+        <p id="modal-tarih" style="color: var(--accent);"></p>
+        <hr>
+        <div id="modal-icerik"></div>
+    </div>
+</div>
+
+<script>
+    function openStaticModal(baslik, tarih, icerik) {
+        document.getElementById('modal-baslik').innerText = baslik;
+        document.getElementById('modal-tarih').innerText = tarih;
+        document.getElementById('modal-icerik').innerText = icerik;
+        document.getElementById('yaziModal').style.display = "block";
+    }
+    function closeModal() { document.getElementById('yaziModal').style.display = "none"; }
+</script>
+</body>
+</html>
